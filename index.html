@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豆豆工坊 · 拼豆图纸编辑器</title><link rel="stylesheet" href="style.css">
+<header><strong><svg viewBox="0 0 36 36" width="36" fill="#178469"><path d="M4 5h6v4h4v3h8V9h4V5h6v22h-4v4H8v-4H4Z"/><path fill="white" d="M10 17h4v5h-4zm12 0h4v5h-4zm-6 6h4v3h-4z"/></svg>豆豆工坊</strong><small>拼豆图纸编辑器</small><div class="sp"></div>
+<button id="info" data-i="help">使用说明</button><button id="print" data-i="print">打印 / PDF</button><button class="green" id="png" data-i="down">导出图纸</button></header>
+<main>
+<aside id="left"><h3><button class="fold" data-i="tune" aria-expanded="true" title="收起转换设置"><span>转换设置</span></button></h3>
+<button id="upload"><i data-i="up"></i><b>选择图片</b><small>拖入或粘贴图片 · 本地处理</small></button><input hidden type="file" id="file" accept="image/*">
+<label>拼豆色卡<button id="more">管理色卡</button></label><select id="brand"><option>MARD · 221 色</option></select>
+<label>图纸宽度 <span id="dims"></span></label>
+<div class="row"><input id="width" type="range" min="4" max="160" value="40"><input id="cols" type="number" min="4" max="160" value="40">格</div>
+<label>取色方式</label><div class="tabs" id="sampling"><button class="active">像素画</button><button>插画</button><button>照片</button></div>
+<label>最多用色 <span id="limitText"></span></label><input id="limit" type="range" min="2" max="221" value="221">
+<label>拼板柱距</label><div class="row"><select id="pitch"><option value="2.6">迷你豆 · 2.6 mm</option><option value="5">标准豆 · 5 mm</option><option value="0">自定义</option></select><input hidden type="number" id="mm" min="1" max="10" step=".01" value="2.6"></div>
+<p id="size"></p><button class="green wide" id="generate" data-i="refresh">重新生成图纸</button>
+</aside>
+<section>
+<div class="bar"><div class="tabs" id="modes"><button class="active">图纸</button><button>成品</button><button>原图</button></div><div class="sp"></div>
+<label><input id="grid" type="checkbox" checked>网格</label><label><input id="labels" type="checkbox">色号</label></div>
+<div id="stage"><div id="scroll"><canvas id="board"></canvas></div></div>
+<div id="legend" class="beads" aria-label="全图色号和颗数"></div>
+<div class="bar bottom"><div id="tools"><button data-i="hand" title="拖动画布" class="active"></button><button data-i="pen" title="画笔"></button><button data-i="erase" title="橡皮"></button><button data-i="pick" title="吸管"></button></div><button id="undo" data-i="undo" title="撤销"></button><div class="sp"></div><button id="minus">−</button><span id="percent"></span><button id="plus">＋</button><button id="fit" title="适应画布" data-i="fit"></button></div>
+</section>
+<aside id="right"><h3><button class="fold" data-i="palette" aria-expanded="true" title="收起用豆清单"><span>用豆清单</span></button><button id="csv" title="导出 CSV" data-i="down"></button></h3>
+<div class="stats"><div><b id="total"></b> 颗<small>用豆总量</small></div><div><b id="colors"></b> 色<small>使用颜色</small></div></div>
+<div class="row head">色号<span class="sp"></span>数量（颗）</div><div id="list"></div>
+<button id="choose" class="wide" data-i="pen">选择画笔颜色</button><small>点击色号高亮，再次点击取消</small></aside>
+</main><dialog id="box"><form method="dialog"><button>✕</button></form><div id="content"></div></dialog><div id="notice" role="status"></div>
+<script src="palette.js"></script><script src="convert.js"></script><script src="app.js"></script></html>
